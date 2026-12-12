@@ -1,19 +1,31 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "aalkeha backend",
+  "description": "Aalekha API and feeds",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.js"
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "dev:memory": "node scripts/local.js",
+    "test": "node --test test/api.test.js"
   },
   "author": "aditya kumar",
   "license": "ISC",
   "dependencies": {
+    "compression": "^1.8.2",
     "cors": "^2.8.5",
     "dotenv": "^16.0.1",
     "express": "^4.18.1",
-    "mongoose": "^6.11.3",
-    "nodemon": "^2.0.19"
+    "express-rate-limit": "^7.5.1",
+    "jose": "^5.10.0",
+    "markdown-it": "^14.3.3",
+    "mongoose": "^6.11.3"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.4.3",
+    "nodemon": "^3.1.14"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
