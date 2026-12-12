@@ -31,7 +31,8 @@ Server settings are listed in `server/.env.example`. The ones that matter most:
 - `SITE_URL`: the public address used in canonical links, the sitemap and RSS.
 
 The client's public settings are in `client/.env.production`. If either address changes, update
-`client/public/_redirects` and `client/public/robots.txt` too. Categories are edited in `server/config.js`.
+`client/public/_redirects`, `client/public/robots.txt`, `client/public/index.html` and the default in
+`client/src/lib/api.ts` too. Categories are edited in `server/config.js`.
 
 ## Deploying
 

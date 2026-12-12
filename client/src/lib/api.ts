@@ -3,7 +3,9 @@ import { getToken } from "./session";
 
 // When the API server also serves the site it adds this tag, and requests stay on one origin.
 const sameOrigin = document.querySelector('meta[name="api-base"]');
-export const API_URL = sameOrigin ? "" : (process.env.REACT_APP_API_URL || "").replace(/\/+$/, "");
+// Built in because some hosts build without reading .env.production.
+const defaultApi = process.env.NODE_ENV === "production" ? "https://aalekha.onrender.com" : "http://localhost:3001";
+export const API_URL = sameOrigin ? "" : (process.env.REACT_APP_API_URL || defaultApi).replace(/\/+$/, "");
 
 export class ApiError extends Error {
   constructor(public status: number, message: string, public fields: Record<string, string> = {}) {
