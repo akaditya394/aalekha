@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /write
+Disallow: /studio
+Disallow: /profile
+Disallow: /saved
+Disallow: /unsubscribe
+
+Sitemap: https://aalekha.netlify.app/sitemap.xml

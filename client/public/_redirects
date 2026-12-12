@@ -1,0 +1,4 @@
+# Netlify: feeds come from the API; every other address is handled in the browser.
+/sitemap.xml  https://aalekha.onrender.com/sitemap.xml  200
+/rss.xml      https://aalekha.onrender.com/rss.xml      200
+/*            /index.html                               200

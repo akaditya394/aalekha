@@ -1,31 +1,31 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { Profile } from "../../types";
 
-export interface CounterState {
-  user: null | {
-    name: string | null | undefined;
-    email: string;
-    photoURL: string | null | undefined;
-  };
+type User = { name: string | null; email: string; photoURL: string | null };
+
+export interface UserState {
+  // "checking" until Firebase reports whether someone is signed in.
+  status: "checking" | "in" | "out";
+  user: User | null;
+  profile: Profile | null;
 }
 
-const initialState: CounterState = {
-  user: null,
-};
+const initialState: UserState = { status: "checking", user: null, profile: null };
 
 export const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    login: (state, action) => {
+    loggedIn: (state, action: PayloadAction<User>) => {
+      state.status = "in";
       state.user = action.payload;
     },
-    logout: (state) => {
-      state.user = null;
+    loggedOut: () => ({ ...initialState, status: "out" as const }),
+    setProfile: (state, action: PayloadAction<Profile>) => {
+      if (state.user) state.profile = action.payload;
     },
   },
 });
 
-// Action creators are generated for each case reducer function
-export const { login, logout } = userSlice.actions;
-
+export const { loggedIn, loggedOut, setProfile } = userSlice.actions;
 export default userSlice.reducer;

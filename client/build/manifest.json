@@ -1,0 +1,9 @@
+{
+  "short_name": "Aalekha",
+  "name": "Aalekha",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#14201f",
+  "background_color": "#f7f8f7",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
